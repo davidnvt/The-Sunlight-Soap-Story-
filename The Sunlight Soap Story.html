@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IELTS Reading: The Sunlight Soap Story</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR (giống thanh tiêu đề bài thi IELTS trên máy) ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo {
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: 1px;
+        color: #d4002a;
+    }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard {
+        flex: 1 1 auto;
+        display: flex;
+        min-height: 0;
+    }
+    .reading-panel {
+        width: 50%;
+        overflow-y: auto;
+        padding: 24px 32px 40px;
+        background: #ffffff;
+    }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel {
+        width: 50%;
+        overflow-y: auto;
+        padding: 24px 32px 40px;
+        background: #ffffff;
+    }
+
+    .reading-panel h1 {
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .reading-panel p {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 16px;
+        text-align: left;
+    }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+    .notes-box h4 { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .notes-box ul { list-style: none; padding-left: 4px; }
+    .notes-box li { display: block; padding-left: 16px; text-indent: -16px; }
+    .notes-box li::before { content: "•"; display: inline-block; width: 16px; text-indent: 0; }
+
+    .gap {
+        display: inline-block;
+        width: 96px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        text-indent: 0;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content;
+    }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+    .notes-exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .notes-exp-title.show { display: block; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .hl-hint { font-size: 12px; color: #666; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    .passage-sub { text-align: center; font-style: italic; font-size: 15px; margin: -12px 0 20px; color: #333; }
+    .reading-panel p .para-letter { font-weight: 700; margin-right: 8px; }
+    .reading-panel p.bullet { padding-left: 22px; text-indent: -14px; }
+    .notes-box p { margin: 6px 0; line-height: 2.3; }
+    .mc-question { font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+    .opt-list { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+    .opt-list li { margin-bottom: 4px; }
+    .tf-options label b { margin-right: 2px; }
+    .list-box { border: 1px solid #000; padding: 10px 18px; margin: 6px 0 16px; width: fit-content; max-width: 100%; line-height: 1.7; font-size: 15px; }
+    .list-box h3 { text-align: center; font-size: 15px; margin-bottom: 4px; }
+    .list-box .li { display: flex; gap: 12px; }
+    .list-box .li b { min-width: 30px; }
+    .sel-item { margin-bottom: 12px; }
+    .sel-row { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.5; }
+    .sel-row > b { min-width: 22px; }
+    .sel-row > span { flex: 0 1 auto; }
+    .sel-row select { font: 14px Arial, Helvetica, sans-serif; height: 28px; min-width: 84px; border: 1px solid #767676; background: #fff; padding: 0 4px; cursor: pointer; }
+    .sel-row select:focus { outline: 2px solid #0b57d0; }
+    .sel-row select.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .sel-row select.wrong { border: 2px solid #d4002a; background: #fdecee; }
+    .sel-row select:disabled { color: #000; opacity: 1; }
+  .nt{line-height:2.1}
+  .nt .gap{width:130px}
+  .nt .nt-h{font-weight:700;margin:10px 0 2px}
+  .nt ul{padding-left:22px;margin:0}
+  .ntab{border-collapse:collapse;line-height:2.1}
+  .ntab td{vertical-align:top;padding:2px 10px 2px 0}
+  .ntab td:first-child{font-weight:700;white-space:nowrap}
+
+    /* ---------- TỪ VỰNG & BẢN DỊCH ---------- */
+    :root { --b1-color: #c99700; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; }
+    .legend { position: sticky; top: -24px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; background: #fff; border-bottom: 1px solid #e0e0e0; padding: 8px 0; margin: -8px 0 16px; font-size: 13px; }
+    .legend .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend .dot span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .tr-all { margin-left: auto; font: 13px Arial, Helvetica, sans-serif; background: #fff; border: 1px solid #767676; padding: 3px 10px; cursor: pointer; }
+    .tr-all:hover, .tr-btn:hover { background: #f1f2ec; }
+    .v { cursor: pointer; padding: 0 1px; }
+    .v.b1 { background: rgba(201, 151, 0, 0.10); border-bottom: 2px solid var(--b1-color); }
+    .v.b2 { background: rgba(44, 156, 110, 0.10); border-bottom: 2px solid var(--b2-color); }
+    .v.c1 { background: rgba(212, 92, 140, 0.10); border-bottom: 2px solid var(--c1-color); }
+    .v.c2 { background: rgba(155, 89, 182, 0.10); border-bottom: 2px solid var(--c2-color); }
+    .v:has(mark.hl) { background: transparent; }
+    .dynamic-tooltip { position: fixed; z-index: 10000; pointer-events: none; background: #222; color: #f5f5f5; padding: 10px 14px; width: 300px; max-width: 85vw; font-size: 13px; line-height: 1.5; box-shadow: 0 6px 18px rgba(0,0,0,.3); font-family: Arial, Helvetica, sans-serif; }
+    .dynamic-tooltip b { color: #ffd54f; display: block; margin-bottom: 3px; font-size: 14px; }
+    .dynamic-tooltip i { color: #bbb; font-size: 12px; }
+    .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #b9e6c9; font-size: 12px; }
+    .tr-wrap { margin: -8px 0 18px; }
+    .tr-btn { font: 12px Arial, Helvetica, sans-serif; background: #fff; border: 1px solid #b0b0b0; color: #333; padding: 2px 10px; cursor: pointer; }
+    .tr-text { display: none; margin-top: 6px; padding: 8px 12px; background: #f7f9fc; border-left: 3px solid #0b57d0; font-size: 14px; line-height: 1.65; color: #222; }
+    .tr-wrap.open .tr-text { display: block; }
+    .tr-wrap.open .tr-btn { background: #e8eef9; border-color: #0b57d0; }
+    .vocab-title { font-size: 17px; margin: 28px 0 10px; }
+    .vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vocab-table th { background: #f1f2ec; border: 1px solid #c8c8c8; padding: 8px; text-align: left; }
+    .vocab-table td { border: 1px solid #d8d8d8; padding: 7px 8px; vertical-align: top; }
+    .vocab-table tr:nth-child(even) td { background: #fafafa; }
+    .level-badge { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 1</strong><br>Read the text and answer questions 1–13.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+<h1>The Sunlight Soap Story</h1>
+<p style="font-style:italic;text-align:center">The history of an iconic brand</p>
+        <div class="legend">
+            <span class="dot"><span style="background: var(--b1-color);"></span>B1</span>
+            <span class="dot"><span style="background: var(--b2-color);"></span>B2</span>
+            <span class="dot"><span style="background: var(--c1-color);"></span>C1</span>
+            <span class="dot"><span style="background: var(--c2-color);"></span>C2</span>
+            <button class="tr-all" id="trAll" type="button">🇻🇳 Hiện tất cả bản dịch</button>
+        </div>
+<p>The first bars of Sunlight soap <span class="v c1" data-word="roll off (a production line)">rolled off</span> a <span class="v b2" data-word="manufacturing line">manufacturing line</span> <span class="v b2" data-word="operate">operated</span> by Lever Brothers in England in January 1886. The company was founded by William and James Lever, the only sons among ten <span class="v b2" data-word="sibling">siblings</span>, ranking seventh and eighth in <span class="v b2" data-word="birth order">birth order</span>. Their father worked as a <span class="v b1" data-word="shopkeeper">shopkeeper</span>, and both boys were trained within the family <span class="v b2" data-word="enterprise">enterprise</span> from a young age. During this period, William quickly <span class="v c1" data-word="distinguish yourself">distinguished himself</span> through strong commercial <span class="v b2" data-word="instinct">instincts</span> and a <span class="v c1" data-word="flair">flair</span> for <span class="v b2" data-word="enterprise">enterprise</span>. By his mid-twenties, he had effectively taken control of the business and was <span class="v b2" data-word="eager">eager</span> to <span class="v b2" data-word="pursue">pursue</span> more <span class="v b2" data-word="ambitious">ambitious</span> <span class="v c1" data-word="venture">ventures</span>, which <span class="v b2" data-word="ultimately">ultimately</span> led him to the soap industry.</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 1</button><div class="tr-text">Những bánh xà phòng Sunlight đầu tiên ra lò từ dây chuyền sản xuất do công ty Lever Brothers vận hành ở Anh vào tháng 1 năm 1886. Công ty được thành lập bởi William và James Lever, hai người con trai duy nhất trong số mười anh chị em, đứng thứ bảy và thứ tám theo thứ tự sinh. Cha của họ là một người chủ cửa hàng, và cả hai cậu bé đều được rèn luyện trong công việc kinh doanh của gia đình từ khi còn nhỏ. Trong giai đoạn này, William nhanh chóng tỏ ra nổi bật nhờ trực giác kinh doanh nhạy bén và năng khiếu làm ăn. Khi mới ngoài hai mươi lăm tuổi, ông đã gần như nắm quyền điều hành công việc kinh doanh và háo hức theo đuổi những dự án tham vọng hơn, điều cuối cùng đã đưa ông đến với ngành xà phòng.</div></div>
+<p>At that time, soap was a basic <span class="v b2" data-word="necessity">necessity</span>, but it was typically sold in <span class="v b1" data-word="plain">plain</span>, <span class="v b2" data-word="unappealing">unappealing</span> blocks from general stores. William Lever recognised that there was an opportunity to transform this <span class="v c1" data-word="mundane">mundane</span> product into something <span class="v b2" data-word="desirable">desirable</span>. He believed that if soap could be manufactured to a <span class="v b2" data-word="consistently">consistently</span> high quality, given an attractive name and packaging, and marketed <span class="v c1" data-word="aggressively">aggressively</span>, it would <span class="v b2" data-word="appeal (to)">appeal</span> to a growing middle class <span class="v b2" data-word="eager">eager</span> for products that promised cleanliness and <span class="v c1" data-word="respectability">respectability</span>. The name "Sunlight" was chosen to <span class="v c1" data-word="evoke">evoke</span> <span class="v c1" data-word="purity">purity</span>, freshness, and the natural <span class="v c1" data-word="bleach">bleaching</span> power of the sun.</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 2</button><div class="tr-text">Vào thời đó, xà phòng là một nhu yếu phẩm cơ bản, nhưng thường được bán dưới dạng những khối trơn, kém hấp dẫn ở các cửa hàng tạp hóa. William Lever nhận ra cơ hội biến món hàng tầm thường này thành một thứ được ưa chuộng. Ông tin rằng nếu xà phòng được sản xuất với chất lượng cao và đồng đều, được đặt một cái tên và bao bì hấp dẫn, và được tiếp thị mạnh mẽ, nó sẽ thu hút tầng lớp trung lưu đang lớn mạnh, vốn khao khát những sản phẩm hứa hẹn sự sạch sẽ và vẻ đứng đắn. Cái tên "Sunlight" (ánh nắng) được chọn để gợi lên sự tinh khiết, tươi mát và khả năng tẩy trắng tự nhiên của mặt trời.</div></div>
+<p>Lever's <span class="v b2" data-word="innovation">innovation</span> was not <span class="v b2" data-word="merely">merely</span> in <span class="v b2" data-word="branding">branding</span> but also in production. He invested in the latest manufacturing technology, allowing his factory at Port Sunlight, near Liverpool, to produce soap on a <span class="v b2" data-word="scale">scale</span> never seen before. Port Sunlight was more than a factory; it was a <span class="v c1" data-word="purpose-built">purpose-built</span> village for the workers, with good quality housing, schools, libraries, and <span class="v b2" data-word="recreational">recreational</span> facilities. Lever believed that <span class="v c1" data-word="contented">contented</span> workers would be productive workers, and his model village became famous around the world as an example of <span class="v c1" data-word="enlightened">enlightened</span> industrial <span class="v c2" data-word="paternalism">paternalism</span>.</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 3</button><div class="tr-text">Sự đổi mới của Lever không chỉ nằm ở việc xây dựng thương hiệu mà còn ở khâu sản xuất. Ông đầu tư vào công nghệ sản xuất mới nhất, giúp nhà máy của ông ở Port Sunlight, gần Liverpool, sản xuất xà phòng với quy mô chưa từng có. Port Sunlight không chỉ là một nhà máy; đó là một ngôi làng được xây dựng riêng cho công nhân, với nhà ở chất lượng tốt, trường học, thư viện và các cơ sở giải trí. Lever tin rằng công nhân hài lòng sẽ là công nhân làm việc hiệu quả, và ngôi làng kiểu mẫu của ông trở nên nổi tiếng khắp thế giới như một ví dụ về chủ nghĩa gia trưởng công nghiệp tiến bộ.</div></div>
+<p>The marketing of Sunlight soap was equally <span class="v b2" data-word="revolutionary">revolutionary</span>. Lever was one of the first manufacturers to advertise his product nationally. He used <span class="v b2" data-word="eye-catching">eye-catching</span> posters, newspaper advertisements, and even gave away free <span class="v b2" data-word="sample">samples</span> to <span class="v c1" data-word="entice">entice</span> customers. The advertisements <span class="v b2" data-word="emphasise">emphasised</span> not just the cleaning power of Sunlight but also the social benefits of using it – cleaner clothes meant a cleaner home, and a cleaner home meant a more <span class="v b2" data-word="respectable">respectable</span> family. This <span class="v b2" data-word="appeal (to)">appeal</span> to <span class="v c1" data-word="aspiration">aspiration</span> proved enormously successful.</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 4</button><div class="tr-text">Cách tiếp thị xà phòng Sunlight cũng mang tính cách mạng không kém. Lever là một trong những nhà sản xuất đầu tiên quảng cáo sản phẩm của mình trên phạm vi toàn quốc. Ông sử dụng áp phích bắt mắt, quảng cáo trên báo, và thậm chí còn phát hàng mẫu miễn phí để lôi kéo khách hàng. Các quảng cáo không chỉ nhấn mạnh khả năng làm sạch của Sunlight mà cả những lợi ích xã hội khi dùng nó: quần áo sạch hơn nghĩa là nhà cửa sạch hơn, và nhà cửa sạch hơn nghĩa là một gia đình đáng kính hơn. Việc đánh vào khát vọng vươn lên này đã thành công vang dội.</div></div>
+<p>By the 1890s, Sunlight soap was selling in huge quantities across Britain and in export markets around the world. Lever Brothers expanded rapidly, <span class="v b2" data-word="acquire">acquiring</span> other soap companies and <span class="v c1" data-word="diversify">diversifying</span> into new products. In 1929, the company <span class="v b2" data-word="merge">merged</span> with Dutch margarine producer Margarine Unie to form Unilever, which today is one of the world's largest <span class="v b2" data-word="consumer goods">consumer goods</span> companies, with products sold in over 190 countries.</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 5</button><div class="tr-text">Đến thập niên 1890, xà phòng Sunlight được bán với số lượng khổng lồ khắp nước Anh và ở các thị trường xuất khẩu trên toàn thế giới. Lever Brothers mở rộng nhanh chóng, mua lại các công ty xà phòng khác và đa dạng hóa sang những sản phẩm mới. Năm 1929, công ty sáp nhập với nhà sản xuất bơ thực vật Margarine Unie của Hà Lan để thành lập Unilever, ngày nay là một trong những công ty hàng tiêu dùng lớn nhất thế giới, với sản phẩm được bán ở hơn 190 quốc gia.</div></div>
+<p>William Lever, who was made a <span class="v c2" data-word="baronet">baronet</span> in 1911 and later became Viscount Leverhulme, never forgot his <span class="v b2" data-word="principle">principles</span>. He remained <span class="v b2" data-word="committed to">committed to</span> the <span class="v b2" data-word="welfare">welfare</span> of his workers and to the idea that business should serve society, not just <span class="v b2" data-word="shareholder">shareholders</span>. He once wrote: "I do not believe that <span class="v c1" data-word="commerce">commerce</span> can be <span class="v b2" data-word="permanent">permanently</span> successful unless it is conducted on <span class="v b2" data-word="ethical">ethical</span> <span class="v b2" data-word="principle">principles</span>." His <span class="v c1" data-word="legacy">legacy</span> lives on not only in the global <span class="v b2" data-word="giant">giant</span> that Unilever has become but also in the continued existence of Port Sunlight village, which remains a <span class="v c1" data-word="thriving">thriving</span> community more than a century after it was built.</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 6</button><div class="tr-text">William Lever, người được phong tước nam tước (baronet) năm 1911 và sau này trở thành Tử tước Leverhulme, chưa bao giờ quên các nguyên tắc của mình. Ông vẫn luôn tận tâm với phúc lợi của công nhân và với quan điểm rằng kinh doanh phải phục vụ xã hội, chứ không chỉ phục vụ các cổ đông. Ông từng viết: "Tôi không tin rằng thương mại có thể thành công lâu dài trừ khi nó được tiến hành dựa trên các nguyên tắc đạo đức." Di sản của ông không chỉ sống mãi trong tập đoàn toàn cầu khổng lồ mà Unilever đã trở thành, mà còn ở sự tồn tại tiếp nối của làng Port Sunlight, nơi vẫn là một cộng đồng thịnh vượng hơn một thế kỷ sau khi được xây dựng.</div></div>
+<p>The story of Sunlight soap is more than a tale of commercial success; it is a story of how <span class="v b2" data-word="vision">vision</span>, <span class="v b2" data-word="innovation">innovation</span>, and <span class="v b2" data-word="social responsibility">social responsibility</span> can combine to create something lasting. From a small family grocery business in Victorian England, William Lever built an industrial <span class="v b2" data-word="empire">empire</span> by understanding that even the simplest product could be transformed through quality, <span class="v b2" data-word="branding">branding</span>, and a <span class="v b2" data-word="genuine">genuine</span> concern for people.</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 7</button><div class="tr-text">Câu chuyện về xà phòng Sunlight không chỉ là một câu chuyện thành công trong kinh doanh; đó là câu chuyện về cách tầm nhìn, sự đổi mới và trách nhiệm xã hội có thể kết hợp với nhau để tạo nên một điều trường tồn. Từ một cửa hàng tạp hóa nhỏ của gia đình ở nước Anh thời Victoria, William Lever đã xây dựng một đế chế công nghiệp nhờ hiểu rằng ngay cả sản phẩm đơn giản nhất cũng có thể được thay đổi hoàn toàn nhờ chất lượng, thương hiệu và sự quan tâm chân thành đến con người.</div></div>
+        <h2 class="vocab-title">Vocabulary</h2>
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 1</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    const TF = ['TRUE', 'FALSE', 'NOT GIVEN'].map(v => ({ v, label: v }));
+    const mcOpts = o => Object.entries(o).map(([v, t]) => ({ v, label: `<b>${v}</b>&nbsp; ${t}` }));
+    const TEST = {
+        part: 1,
+        answers: { 1: `TRUE`, 2: `FALSE`, 3: `FALSE`, 4: `TRUE`, 5: `TRUE`,
+            6: [`Sunlight`], 7: [`recreational`], 8: [`samples`], 9: [`respectable`], 10: [`ethical`],
+            11: `B`, 12: `C`, 13: `C` },
+        blocks: [
+            {
+                type: 'radio', title: `Questions 1–5`, options: TF,
+                instr: `<p>Do the following statements agree with the information given in Reading Passage 1?</p><p>In boxes 1–5 on your answer sheet, write</p>
+                    <table class="tfng-key"><tr><td><b>TRUE</b></td><td>if the statement agrees with the information</td></tr><tr><td><b>FALSE</b></td><td>if the statement contradicts the information</td></tr><tr><td><b>NOT GIVEN</b></td><td>if there is no information on this</td></tr></table>`,
+                items: [
+                    { n: 1, text: `As young adults, William and James Lever were involved in the family grocery business.` },
+                    { n: 2, text: `William Lever was the eldest child in his family.` },
+                    { n: 3, text: `Soap was considered a luxury product in nineteenth-century England.` },
+                    { n: 4, text: `The name "Sunlight" was chosen to suggest purity and freshness.` },
+                    { n: 5, text: `Lever Brothers merged with a Dutch company in 1929.` }
+                ]
+            },
+            {
+                type: 'notes', title: `Questions 6–10`, gaps: [6, 7, 8, 9, 10],
+                instr: `<p>Complete the sentences below.</p><p>Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p><p>Write your answers in boxes 6–10 on your answer sheet.</p>`,
+                html: `<p><b>6</b>&nbsp; Lever built a factory at Port {{6}}, near Liverpool.</p>
+<p><b>7</b>&nbsp; The village provided workers with housing, schools, libraries, and {{7}} facilities.</p>
+<p><b>8</b>&nbsp; Lever gave away free {{8}} to encourage people to try Sunlight soap.</p>
+<p><b>9</b>&nbsp; The advertisements suggested that using Sunlight soap would make a family more {{9}}.</p>
+<p><b>10</b>&nbsp; William Lever believed that business should be conducted on {{10}} principles.</p>`
+            },
+            {
+                type: 'radio', title: `Questions 11–13`,
+                instr: `<p>Choose the correct letter, <b>A, B, C</b> or <b>D</b>.</p><p>Write the correct letter in boxes 11–13 on your answer sheet.</p>`,
+                items: [
+                    { n: 11, text: `What was William Lever's main innovation in soap manufacturing?`, options: mcOpts({ A: `He was the first person to make soap in England.`, B: `He produced soap on a large scale using modern technology.`, C: `He invented a new type of soap that cleaned better than others.`, D: `He sold soap only to wealthy customers.` }) },
+                    { n: 12, text: `Why did Lever build the village of Port Sunlight?`, options: mcOpts({ A: `To reduce the cost of transporting workers to the factory`, B: `To create a tourist attraction near Liverpool`, C: `To provide good living conditions for his employees`, D: `To house his own family and relatives` }) },
+                    { n: 13, text: `What does the author suggest is William Lever's lasting legacy?`, options: mcOpts({ A: `The fortune he left to his descendants`, B: `The numerous soap brands he created`, C: `The combination of commercial success with social responsibility`, D: `The introduction of advertising to the soap industry` }) }
+                ]
+            }
+        ],
+        exp: {
+            1: { kw: `<b>As young adults</b>, William and James Lever were <b>involved in</b> the <b>family grocery business</b>`, loc: `Đoạn 1, câu 3 đến câu 5; đoạn cuối, câu 2`,
+                quote: `Their father worked as a shopkeeper, and <b>both boys were trained within the family enterprise from a young age</b>. During this period, William quickly distinguished himself… <b>By his mid-twenties, he had effectively taken control of the business</b>…<br>(Đoạn cuối) From <b>a small family grocery business</b> in Victorian England…`,
+                vi: `Đề có ba ý, cần kiểm tra từng ý:<br>(1) "involved in" = "were trained within the family enterprise" (được rèn luyện, làm việc trong công việc kinh doanh của gia đình);<br>(2) "As young adults" ứng với việc đến khoảng 25 tuổi ("mid-twenties") William vẫn làm trong cửa hàng của gia đình và đã nắm quyền điều hành;<br>(3) "family grocery business": đoạn 1 chỉ nói "family enterprise", còn đoạn cuối nói rõ đó là "a small family grocery business" (cửa hàng tạp hóa nhỏ của gia đình).<br>Cả ba ý đều khớp. Đáp án: <b>TRUE</b>.`,
+                tip: `Thông tin của một câu TRUE/FALSE/NOT GIVEN có thể nằm rải ở hai nơi trong bài. Đừng vội chọn NOT GIVEN chỉ vì đoạn 1 không có chữ "grocery".` },
+            2: { kw: `William Lever was the <b>eldest child</b>`, loc: `Đoạn 1, câu 2`,
+                quote: `The company was founded by William and James Lever, <b>the only sons among ten siblings, ranking seventh and eighth in birth order</b>.`,
+                vi: `"the eldest child" (con cả) là người sinh ra đầu tiên. Bài nói William và James là con thứ bảy và thứ tám trong mười anh chị em ("seventh and eighth in birth order"), nên William không thể là con cả. Thông tin trái ngược với đề. Đáp án: <b>FALSE</b>.`,
+                tip: `Bẫy: "the only sons" (hai người con trai duy nhất) dễ khiến ta nghĩ William là con trai lớn, nhưng đề hỏi "eldest child" (con lớn nhất trong tất cả các con), không phải "eldest son".` },
+            3: { kw: `Soap was considered a <b>luxury product</b>`, loc: `Đoạn 2, câu 1`,
+                quote: `At that time, <b>soap was a basic necessity</b>, but it was typically sold in plain, unappealing blocks from general stores.`,
+                vi: `"a basic necessity" (nhu yếu phẩm cơ bản, thứ ai cũng cần) trái nghĩa với "a luxury product" (hàng xa xỉ). Việc xà phòng được bán dưới dạng khối trơn ở cửa hàng tạp hóa cũng cho thấy nó là hàng bình dân. Đáp án: <b>FALSE</b>.`,
+                tip: `Cặp trái nghĩa "necessity / luxury" rất hay xuất hiện trong IELTS. Gặp cặp trái nghĩa trực tiếp như vậy thì chọn FALSE.` },
+            4: { kw: `The name "Sunlight" was chosen to <b>suggest</b> purity and freshness`, loc: `Đoạn 2, câu cuối`,
+                quote: `The name "Sunlight" was chosen <b>to evoke purity, freshness</b>, and the natural bleaching power of the sun.`,
+                vi: `"suggest" (gợi ý, gợi lên) = "evoke" (gợi lên). "purity and freshness" khớp nguyên văn. Bài còn nêu thêm ý thứ ba (khả năng tẩy trắng của mặt trời), nhưng điều đó không làm đề sai. Đáp án: <b>TRUE</b>.`,
+                tip: `Đề chỉ nêu một phần thông tin trong bài vẫn là TRUE, miễn phần đó đúng.` },
+            5: { kw: `Lever Brothers <b>merged</b> with a <b>Dutch</b> company in <b>1929</b>`, loc: `Đoạn 5, câu cuối`,
+                quote: `<b>In 1929, the company merged with Dutch margarine producer Margarine Unie</b> to form Unilever…`,
+                vi: `Mốc năm 1929 khớp. "merged with" khớp nguyên văn. "a Dutch company" = "Dutch margarine producer Margarine Unie" (nhà sản xuất bơ thực vật của Hà Lan). Đáp án: <b>TRUE</b>.`,
+                tip: `Với các câu có năm và tên riêng, hãy dùng con số để định vị nhanh, rồi kiểm tra kỹ từng chi tiết còn lại (quốc tịch, động từ).` },
+            6: { kw: `a factory at Port ___, <b>near Liverpool</b>`, loc: `Đoạn 3, câu 2`,
+                quote: `He invested in the latest manufacturing technology, allowing <b>his factory at Port Sunlight, near Liverpool</b>, to produce soap on a scale never seen before.`,
+                vi: `Cụm "near Liverpool" giúp định vị chính xác. Tên nhà máy là Port <b>Sunlight</b>, trùng với tên sản phẩm.`,
+                tip: `Tên riêng nên viết hoa chữ cái đầu: Sunlight. Đề cho ONE WORD ONLY, nên không chép lại chữ "Port".` },
+            7: { kw: `housing, schools, libraries, and ___ <b>facilities</b>`, loc: `Đoạn 3, câu 3`,
+                quote: `Port Sunlight was more than a factory; it was a purpose-built village for the workers, with good quality housing, schools, libraries, and <b>recreational facilities</b>.`,
+                vi: `Danh sách trong đề lặp lại đúng thứ tự trong bài (housing, schools, libraries). Từ đứng trước "facilities" là <b>recreational</b> (thuộc về giải trí).`,
+                tip: `Chỗ trống đứng trước danh từ "facilities", nên cần một tính từ. Chú ý chính tả: r-e-c-r-e-a-t-i-o-n-a-l.` },
+            8: { kw: `gave away <b>free</b> ___ to <b>encourage people to try</b> Sunlight soap`, loc: `Đoạn 4, câu 3`,
+                quote: `He used eye-catching posters, newspaper advertisements, and even <b>gave away free samples to entice customers</b>.`,
+                vi: `"gave away free" khớp nguyên văn. "to encourage people to try" (khuyến khích dùng thử) ứng với "to entice customers" (lôi kéo khách hàng). Thứ được phát miễn phí là <b>samples</b> (hàng mẫu).`,
+                tip: `Không điền "posters" hay "advertisements": đó là hình thức quảng cáo, không phải thứ được phát miễn phí. Viết số nhiều "samples" như trong bài.` },
+            9: { kw: `using Sunlight soap would make a <b>family</b> more ___`, loc: `Đoạn 4, câu 4`,
+                quote: `The advertisements emphasised not just the cleaning power of Sunlight but also the social benefits of using it – cleaner clothes meant a cleaner home, and a cleaner home meant <b>a more respectable family</b>.`,
+                vi: `"The advertisements suggested" ứng với "The advertisements emphasised". Chuỗi lập luận trong quảng cáo: quần áo sạch hơn, nhà sạch hơn, rồi gia đình đáng kính hơn ("a more respectable family"). Đáp án: <b>respectable</b> (đáng kính, đàng hoàng).`,
+                tip: `Không điền "cleaner": "cleaner" nói về quần áo và nhà cửa, còn với "family" bài dùng "respectable". Cũng không điền danh từ "respectability" (đoạn 2), vì sau "more" cần một tính từ.` },
+            10: { kw: `<b>business</b> should be conducted on ___ <b>principles</b>`, loc: `Đoạn 6, câu 3`,
+                quote: `He once wrote: "I do not believe that <b>commerce</b> can be permanently successful unless it is <b>conducted on ethical principles</b>."`,
+                vi: `"business" = "commerce" (thương mại). "conducted on ... principles" khớp nguyên văn. Đáp án: <b>ethical</b> (có đạo đức).`,
+                tip: `Cấu trúc "not ... unless" trong câu trích dẫn có nghĩa là "chỉ thành công khi" kinh doanh có đạo đức. Đây chính là niềm tin của Lever mà đề nhắc tới.` },
+            11: { kw: `William Lever's <b>main innovation in soap manufacturing</b>`, loc: `Đoạn 3, câu 1 và câu 2`,
+                quote: `<b>Lever's innovation</b> was not merely in branding but also <b>in production</b>. He <b>invested in the latest manufacturing technology</b>, allowing his factory at Port Sunlight… to <b>produce soap on a scale never seen before</b>.`,
+                vi: `Đề hỏi về đổi mới trong <b>sản xuất</b> ("manufacturing" = "production"). Bài nêu hai ý: dùng công nghệ sản xuất mới nhất ("the latest manufacturing technology" = "modern technology"), và sản xuất với quy mô chưa từng có ("on a scale never seen before" = "on a large scale"). Đáp án: <b>B</b>.`,
+                opts: {
+                    A: `Sai. Đoạn 2 nói xà phòng đã được bán phổ biến ở cửa hàng tạp hóa từ trước, nên Lever không phải người đầu tiên làm xà phòng ở Anh.`,
+                    B: `Đúng. "the latest manufacturing technology" và "on a scale never seen before".`,
+                    C: `Sai. Bài nói Lever làm xà phòng có chất lượng cao và đồng đều ("consistently high quality"), nhưng không nói ông phát minh ra loại xà phòng mới tẩy sạch hơn.`,
+                    D: `Sai. Khách hàng mục tiêu là tầng lớp trung lưu đang lớn mạnh ("a growing middle class"), không phải chỉ người giàu.`
+                },
+                tip: `Câu mở đầu đoạn 3 ("not merely in branding but also in production") cho biết đổi mới về sản xuất nằm ngay ở câu sau. Cấu trúc "not merely A but also B" thường nhấn mạnh ý B.` },
+            12: { kw: `<b>Why</b> did Lever build the village of Port Sunlight?`, loc: `Đoạn 3, câu 3 và câu 4`,
+                quote: `Port Sunlight was more than a factory; it was <b>a purpose-built village for the workers, with good quality housing</b>, schools, libraries, and recreational facilities. <b>Lever believed that contented workers would be productive workers</b>…`,
+                vi: `Ngôi làng được xây riêng cho công nhân ("purpose-built village for the workers") với nhà ở tốt, trường học, thư viện, khu giải trí, tức là để công nhân có điều kiện sống tốt ("good living conditions for his employees"). Lý do sâu xa: Lever tin công nhân hài lòng sẽ làm việc hiệu quả. Đáp án: <b>C</b>.`,
+                opts: {
+                    A: `Sai. Bài không nhắc tới chi phí đưa đón công nhân.`,
+                    B: `Sai. Ngôi làng trở nên nổi tiếng khắp thế giới ("became famous around the world"), nhưng đó là <b>kết quả</b>, không phải <b>mục đích</b> xây dựng.`,
+                    C: `Đúng. "a purpose-built village for the workers, with good quality housing…".`,
+                    D: `Sai. Ngôi làng dành cho công nhân ("for the workers"), không phải cho gia đình Lever.`
+                },
+                tip: `Câu hỏi "Why" cần tìm mục đích hoặc lý do. Phân biệt mục đích (để làm gì) với kết quả (điều xảy ra sau đó), như trường hợp phương án B.` },
+            13: { kw: `William Lever's <b>lasting legacy</b>`, loc: `Đoạn 6, câu 2 và câu cuối; đoạn 7`,
+                quote: `He remained committed to the welfare of his workers and to the idea that <b>business should serve society, not just shareholders</b>… <br>(Đoạn 7) The story of Sunlight soap is <b>more than a tale of commercial success</b>; it is a story of how <b>vision, innovation, and social responsibility can combine to create something lasting</b>.`,
+                vi: `"lasting legacy" (di sản lâu dài) ứng với "something lasting" ở đoạn cuối. Tác giả nhấn mạnh câu chuyện không chỉ là thành công thương mại ("more than a tale of commercial success") mà là sự kết hợp với trách nhiệm xã hội ("social responsibility"). Đoạn 6 cũng cho thấy di sản của ông gồm cả tập đoàn Unilever (thành công thương mại) lẫn làng Port Sunlight (trách nhiệm với công nhân). Đáp án: <b>C</b>.`,
+                opts: {
+                    A: `Sai. Bài không nhắc tới tài sản để lại cho con cháu.`,
+                    B: `Sai. Bài chỉ nói về một thương hiệu là Sunlight; việc mua lại các công ty xà phòng khác không phải là di sản mà tác giả nhấn mạnh.`,
+                    C: `Đúng. "commercial success" cộng với "social responsibility".`,
+                    D: `Sai. Lever là "one of the first manufacturers to advertise his product nationally" (một trong những người đầu tiên quảng cáo trên toàn quốc). Đó là một chi tiết trong cách tiếp thị, không phải di sản mà tác giả nhấn mạnh ở phần kết.`
+                },
+                tip: `Câu hỏi về quan điểm của tác giả ("the author suggest") thường nằm ở đoạn kết. Hãy tìm câu tóm lại ý chính của cả bài.` }
+        }
+    };
+
+    // ================== ENGINE ==================
+    const NUMS = [];
+    const blockOf = {};
+    TEST.blocks.forEach(b => {
+        const ns = (b.type === 'notes' || b.type === 'dragnotes') ? b.gaps : b.type === 'multi' ? b.nums : b.items.map(i => i.n);
+        ns.forEach(n => { NUMS.push(n); blockOf[n] = b; });
+    });
+    NUMS.sort((a, b) => a - b);
+    const TOTAL = NUMS.length;
+
+    const emptyUser = () => { const u = {}; NUMS.forEach(n => u[n] = ""); return u; };
+    let user = emptyUser();
+    let submitted = false;
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const isGap = n => blockOf[n].type === 'notes';
+    const norm = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
+
+    function isCorrect(n) {
+        const v = user[n];
+        if (!v) return false;
+        if (blockOf[n].type === 'multi') return blockOf[n].correct.includes(v);
+        const a = TEST.answers[n];
+        return Array.isArray(a) ? a.map(norm).includes(norm(v)) : v === a;
+    }
+    function label(n, v) {
+        const b = blockOf[n];
+        if (!v) return '(bỏ trống)';
+        return b.labels && b.labels[v] ? `${esc(v)} (${b.labels[v]})` : esc(v);
+    }
+    const correctVal = n => Array.isArray(TEST.answers[n]) ? TEST.answers[n][0] : TEST.answers[n];
+
+    function gap(n) {
+        return `<input type="text" class="gap" id="inp-${n}" placeholder="" autocomplete="off" spellcheck="false" value="${esc(user[n])}" ${submitted ? 'disabled' : ''}>`;
+    }
+
+    function expHtml(n) {
+        const e = TEST.exp[n], ok = isCorrect(n);
+        let h = `<div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${label(n, user[n])}</u> | Đáp án: <u>${label(n, correctVal(n))}</u></div>`;
+        if (e.kw) h += `<p><b>🔑 Từ khóa:</b> ${e.kw}</p>`;
+        h += `<p><b>📍 Vị trí:</b> ${e.loc}</p><div class="quote">${e.quote}</div><p><b>📖 Giải thích:</b> ${e.vi}</p>`;
+        if (e.opts) h += `<p><b>Phân tích từng phương án:</b></p><ul class="opt-list">${Object.entries(e.opts).map(([L, w]) => `<li>${L === correctVal(n) ? '✅' : '❌'} <b>${L}</b>: ${w}</li>`).join('')}</ul>`;
+        if (e.tip) h += `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>`;
+        return h;
+    }
+
+    function multiExp(b, sel, cnt) {
+        const e = TEST.exp[b.nums[0]];
+        let h = `<div class="verdict">${cnt === b.correct.length ? '✓ Đúng' : cnt ? '◐ Đúng một phần' : '✗ Sai'} | Câu ${b.nums[0]}–${b.nums[b.nums.length - 1]}: Bạn chọn: <u>${sel.length ? sel.slice().sort().join(', ') : '(bỏ trống)'}</u> | Đáp án: <u>${b.correct.join(', ')}</u> (đúng ${cnt}/${b.correct.length})</div>`;
+        if (e.kw) h += `<p><b>🔑 Từ khóa:</b> ${e.kw}</p>`;
+        if (e.loc) h += `<p><b>📍 Vị trí:</b> ${e.loc}</p>`;
+        if (e.quote) h += `<div class="quote">${e.quote}</div>`;
+        if (e.vi) h += `<p><b>📖 Giải thích:</b> ${e.vi}</p>`;
+        if (e.opts) h += `<p><b>Phân tích từng phương án:</b></p><ul class="opt-list">${Object.entries(e.opts).map(([L, w]) => `<li>${b.correct.includes(L) ? '✅' : '❌'} <b>${L}</b>: ${w}</li>`).join('')}</ul>`;
+        if (e.tip) h += `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>`;
+        return h;
+    }
+
+    let dnPick = null;
+    function rerenderKeep() {
+        const qp = document.getElementById('quizPanel'), y = qp.scrollTop;
+        renderQuiz(); qp.scrollTop = y;
+    }
+
+    function renderBlock(b) {
+        const dis = submitted ? 'disabled' : '';
+        let h = `<div class="q-block"><h2>${b.title}</h2><div class="q-instr">${b.instr}</div>`;
+        if (b.type === 'radio') {
+            if (b.prompt) h += `<div class="mc-question">${b.prompt}</div>`;
+            for (const it of b.items) {
+                const opts = it.options || b.options;
+                h += `<div class="tf-item" id="q-${it.n}">
+                    <div class="tf-stmt"><b>${it.n}</b>${it.text}</div>
+                    <div class="tf-options">
+                        ${opts.map(o => `<label data-val="${o.v}"><input type="radio" name="q${it.n}" value="${o.v}" ${user[it.n] === o.v ? 'checked' : ''} ${dis}> ${o.label}</label>`).join('')}
+                    </div>
+                    <div class="exp" id="exp-${it.n}"></div>
+                </div>`;
+            }
+        } else if (b.type === 'notes') {
+            h += `<div class="notes-box">${b.html.replace(/\{\{(\d+)\}\}/g, (m, n) => `<span id="q-${n}">${gap(+n)}</span>`)}</div>`;
+            h += `<div class="notes-exp-title">Giải thích chi tiết câu ${b.gaps[0]}–${b.gaps[b.gaps.length - 1]}</div>`;
+            h += b.gaps.map(n => `<div class="exp" id="exp-${n}"></div>`).join('');
+        } else if (b.type === 'multi') {
+            const chosen = b.nums.map(k => user[k]).filter(Boolean);
+            h += `<div class="tf-item" id="q-${b.nums[0]}"><span id="q-${b.nums[1]}"></span>
+                <div class="tf-stmt">${b.question}</div>
+                <div class="tf-options multi-opts">
+                    ${b.options.map(o => `<label data-val="${o.v}"><input type="checkbox" name="m${b.nums[0]}" value="${o.v}" ${chosen.includes(o.v) ? 'checked' : ''} ${dis}><b>${o.v}</b><span>${o.label}</span></label>`).join('')}
+                </div>
+                <div class="exp" id="exp-${b.nums[0]}"></div>
+            </div>`;
+        } else if (b.type === 'dragnotes') {
+            const used = b.gaps.map(k => user[k]).filter(Boolean);
+            const lab = v => b.options.find(o => o.v === v).label;
+            h += `<div class="notes-box">${b.html.replace(/\{\{(\d+)\}\}/g, (m, n) => {
+                const v = user[+n];
+                return `<span class="dz ${v ? 'filled' : ''}" id="q-${n}" data-n="${n}" title="${v ? 'Bấm để xóa' : ''}">${v ? `<b>${v}</b>&nbsp;${lab(v)}` : `<b>${n}</b>`}</span>`;
+            })}</div>`;
+            h += `<div class="list-box dn-list">${b.options.map(o => `<span class="dn-chip ${used.includes(o.v) ? 'used' : ''}" draggable="${!submitted}" data-v="${o.v}"><b>${o.v}</b>&nbsp;${o.label}</span>`).join('')}</div>`;
+            h += `<div class="notes-exp-title">Giải thích chi tiết câu ${b.gaps[0]}–${b.gaps[b.gaps.length - 1]}</div>`;
+            h += b.gaps.map(n => `<div class="exp" id="exp-${n}"></div>`).join('');
+        } else if (b.type === 'grid') {
+            h += `<table class="grid-tbl"><thead><tr><th></th>${b.options.map(o => `<th>${o}</th>`).join('')}</tr></thead><tbody>`;
+            for (const it of b.items) {
+                h += `<tr id="q-${it.n}"><td class="grid-q"><b>${it.n}</b> ${it.text}</td>${b.options.map(o => `<td><label data-val="${o}" title="${o}"><input type="radio" name="q${it.n}" value="${o}" aria-label="${it.n} ${o}" ${user[it.n] === o ? 'checked' : ''} ${dis}></label></td>`).join('')}</tr>`;
+            }
+            h += `</tbody></table><div class="notes-exp-title">Giải thích chi tiết câu ${b.items[0].n}–${b.items[b.items.length - 1].n}</div>`;
+            h += b.items.map(it => `<div class="exp" id="exp-${it.n}"></div>`).join('');
+        } else if (b.type === 'select') {
+            if (b.listHtml) h += `<div class="list-box">${b.listHtml}</div>`;
+            for (const it of b.items) {
+                h += `<div class="sel-item" id="q-${it.n}">
+                    <div class="sel-row"><b>${it.n}</b><span>${it.text}</span>
+                        <select id="sel-${it.n}" aria-label="Question ${it.n}" ${dis}>
+                            <option value=""></option>
+                            ${b.options.map(o => `<option value="${o}" ${user[it.n] === o ? 'selected' : ''}>${o}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="exp" id="exp-${it.n}"></div>
+                </div>`;
+            }
+        }
+        return h + `</div>`;
+    }
+
+    function renderQuiz() {
+        document.getElementById('quiz-container').innerHTML =
+            TEST.blocks.map(renderBlock).join('') +
+            `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${submitted ? 'disabled' : ''}>Nộp bài và xem giải thích</button>`;
+
+        NUMS.forEach(n => {
+            const b = blockOf[n];
+            if (b.type === 'notes') {
+                document.getElementById(`inp-${n}`).addEventListener('input', e => { user[n] = e.target.value.trim(); updateNav(); });
+            } else if (b.type === 'dragnotes') {
+                if (n !== b.gaps[0] || submitted) return;
+                const put = (k, v) => { b.gaps.forEach(g => { if (user[g] === v) user[g] = ""; }); user[k] = v; dnPick = null; rerenderKeep(); };
+                const blk = document.getElementById(`q-${b.gaps[0]}`).closest('.q-block');
+                blk.querySelectorAll('.dn-chip').forEach(c => {
+                    c.addEventListener('dragstart', ev => { ev.dataTransfer.setData('text/plain', c.dataset.v); c.classList.add('dragging'); });
+                    c.addEventListener('dragend', () => c.classList.remove('dragging'));
+                    c.addEventListener('click', () => { dnPick = dnPick === c.dataset.v ? null : c.dataset.v; blk.querySelectorAll('.dn-chip').forEach(x => x.classList.toggle('picked', x.dataset.v === dnPick)); });
+                });
+                b.gaps.forEach(k => {
+                    const z = document.getElementById(`q-${k}`);
+                    z.addEventListener('dragover', ev => { ev.preventDefault(); z.classList.add('over'); });
+                    z.addEventListener('dragleave', () => z.classList.remove('over'));
+                    z.addEventListener('drop', ev => { ev.preventDefault(); const v = ev.dataTransfer.getData('text/plain'); if (v) put(k, v); });
+                    z.addEventListener('click', () => { if (dnPick) put(k, dnPick); else if (user[k]) { user[k] = ""; rerenderKeep(); } });
+                });
+            } else if (b.type === 'multi') {
+                if (n !== b.nums[0]) return;
+                const boxes = [...document.querySelectorAll(`input[name="m${n}"]`)];
+                boxes.forEach(cb => cb.addEventListener('change', () => {
+                    let sel = boxes.filter(c => c.checked).map(c => c.value);
+                    if (sel.length > b.nums.length) { cb.checked = false; sel = sel.filter(v => v !== cb.value); }
+                    b.nums.forEach((k, i) => user[k] = sel[i] || "");
+                    updateNav();
+                }));
+            } else if (b.type === 'select') {
+                document.getElementById(`sel-${n}`).addEventListener('change', e => { user[n] = e.target.value; updateNav(); });
+            } else {
+                document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                    if (e.target.checked) user[n] = e.target.value;
+                    updateNav();
+                }));
+            }
+        });
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        nav.innerHTML = `<span>Part ${TEST.part}</span>` + NUMS.map(n => `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`).join('');
+        nav.querySelectorAll('.nav-num').forEach(btn => btn.addEventListener('click', () => {
+            const n = +btn.dataset.q;
+            const el = document.getElementById(`q-${n}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const inp = document.getElementById(`inp-${n}`) || document.getElementById(`sel-${n}`);
+            if (inp && !submitted) setTimeout(() => inp.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        NUMS.forEach(n => {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (user[n]) b.classList.add('answered');
+        });
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const blanks = NUMS.filter(n => !user[n]).length;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        TEST.blocks.filter(b => b.type === 'multi').forEach(b => {
+            const sel = b.nums.map(k => user[k]).filter(Boolean);
+            const hits = sel.filter(v => b.correct.includes(v)), miss = sel.filter(v => !b.correct.includes(v));
+            const ordered = [...hits, ...miss];
+            b.nums.forEach((k, i) => user[k] = ordered[i] || "");
+        });
+        NUMS.forEach(n => {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const mb = blockOf[n];
+            if (mb.type === 'multi') {
+                if (n !== mb.nums[0]) return;
+                const sel = mb.nums.map(k => user[k]).filter(Boolean);
+                const cnt = sel.filter(v => mb.correct.includes(v)).length;
+                const box = document.getElementById(`exp-${n}`);
+                box.innerHTML = multiExp(mb, sel, cnt);
+                box.className = `exp show ${cnt === mb.correct.length ? 'ok' : 'bad'}`;
+                document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                    if (mb.correct.includes(l.dataset.val)) l.classList.add('is-correct');
+                    else if (sel.includes(l.dataset.val)) l.classList.add('is-wrong');
+                });
+                return;
+            }
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            const t = blockOf[n].type;
+            if (t === 'notes') document.getElementById(`inp-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            else if (t === 'dragnotes') document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            else if (t === 'select') document.getElementById(`sel-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            else document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                if (l.dataset.val === correctVal(n)) l.classList.add('is-correct');
+                else if (l.dataset.val === user[n]) l.classList.add('is-wrong');
+            });
+        });
+        document.querySelectorAll('.notes-exp-title').forEach(x => x.classList.add('show'));
+        document.querySelectorAll('.quiz-panel input, .quiz-panel select').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / ${TOTAL}`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/${TOTAL} câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = `0 / ${TOTAL}`;
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar, .tr-btn, .legend')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+
+
+    // ---------- TỪ VỰNG ----------
+    const vocabulary = [
+        {"w": "roll off (a production line)", "lvl": "c1", "ipa": "/rəʊl ɒf/", "en": "to be produced by a factory", "vn": "ra lò, được sản xuất ra", "syn": "come off the line, be produced"},
+        {"w": "sibling", "lvl": "b2", "ipa": "/ˈsɪb.lɪŋ/", "en": "a brother or sister", "vn": "anh chị em ruột", "syn": "brother or sister"},
+        {"w": "birth order", "lvl": "b2", "ipa": "/ˈbɜːθ ˌɔː.dər/", "en": "the order in which children in a family were born", "vn": "thứ tự sinh", "syn": "order of birth"},
+        {"w": "shopkeeper", "lvl": "b1", "ipa": "/ˈʃɒpˌkiː.pər/", "en": "a person who owns or manages a small shop", "vn": "chủ cửa hàng", "syn": "retailer, storekeeper"},
+        {"w": "enterprise", "lvl": "b2", "ipa": "/ˈen.tə.praɪz/", "en": "a business or company; also the ability to start new projects", "vn": "doanh nghiệp; óc kinh doanh", "syn": "business, firm; initiative"},
+        {"w": "distinguish yourself", "lvl": "c1", "ipa": "/dɪˈstɪŋ.ɡwɪʃ/", "en": "to do something so well that people notice you", "vn": "tỏ ra nổi bật", "syn": "stand out, excel"},
+        {"w": "instinct", "lvl": "b2", "ipa": "/ˈɪn.stɪŋkt/", "en": "a natural ability to know how to act", "vn": "bản năng, trực giác", "syn": "intuition, natural ability"},
+        {"w": "flair", "lvl": "c1", "ipa": "/fleər/", "en": "a natural ability to do something well", "vn": "năng khiếu, tài", "syn": "talent, gift, aptitude"},
+        {"w": "ambitious", "lvl": "b2", "ipa": "/æmˈbɪʃ.əs/", "en": "needing a lot of effort and aiming high", "vn": "đầy tham vọng", "syn": "bold, aspiring"},
+        {"w": "venture", "lvl": "c1", "ipa": "/ˈven.tʃər/", "en": "a new business activity that involves risk", "vn": "dự án kinh doanh mạo hiểm", "syn": "undertaking, project"},
+        {"w": "necessity", "lvl": "b2", "ipa": "/nəˈses.ə.ti/", "en": "something you need to have", "vn": "nhu yếu phẩm, thứ cần thiết", "syn": "essential, requirement"},
+        {"w": "unappealing", "lvl": "b2", "ipa": "/ˌʌn.əˈpiː.lɪŋ/", "en": "not attractive or interesting", "vn": "kém hấp dẫn", "syn": "unattractive, dull"},
+        {"w": "mundane", "lvl": "c1", "ipa": "/mʌnˈdeɪn/", "en": "very ordinary and not interesting", "vn": "tầm thường, bình thường", "syn": "ordinary, everyday, dull"},
+        {"w": "desirable", "lvl": "b2", "ipa": "/dɪˈzaɪə.rə.bəl/", "en": "wanted by many people", "vn": "đáng mong muốn, được ưa chuộng", "syn": "attractive, sought-after"},
+        {"w": "consistently", "lvl": "b2", "ipa": "/kənˈsɪs.tənt.li/", "en": "always in the same way", "vn": "một cách nhất quán, đều đặn", "syn": "constantly, reliably"},
+        {"w": "aggressively", "lvl": "c1", "ipa": "/əˈɡres.ɪv.li/", "en": "in a forceful and determined way", "vn": "một cách mạnh mẽ, ráo riết", "syn": "forcefully, vigorously"},
+        {"w": "respectability", "lvl": "c1", "ipa": "/rɪˌspek.təˈbɪl.ə.ti/", "en": "the quality of being socially accepted as proper", "vn": "sự đáng kính, sự đứng đắn", "syn": "decency, propriety"},
+        {"w": "evoke", "lvl": "c1", "ipa": "/ɪˈvəʊk/", "en": "to bring a feeling or image to mind", "vn": "gợi lên", "syn": "suggest, call to mind"},
+        {"w": "bleach", "lvl": "c1", "ipa": "/bliːtʃ/", "en": "to make something white or lighter", "vn": "tẩy trắng", "syn": "whiten, lighten"},
+        {"w": "innovation", "lvl": "b2", "ipa": "/ˌɪn.əˈveɪ.ʃən/", "en": "a new idea or method", "vn": "sự đổi mới, sáng kiến", "syn": "new idea, invention"},
+        {"w": "branding", "lvl": "b2", "ipa": "/ˈbræn.dɪŋ/", "en": "creating a name and image for a product", "vn": "xây dựng thương hiệu", "syn": "brand-building, marketing"},
+        {"w": "purpose-built", "lvl": "c1", "ipa": "/ˌpɜː.pəsˈbɪlt/", "en": "built for a particular use", "vn": "được xây dựng riêng (cho mục đích nào đó)", "syn": "custom-built, specially designed"},
+        {"w": "recreational", "lvl": "b2", "ipa": "/ˌrek.riˈeɪ.ʃən.əl/", "en": "relating to activities done for enjoyment", "vn": "thuộc về giải trí", "syn": "leisure, entertainment"},
+        {"w": "contented", "lvl": "c1", "ipa": "/kənˈten.tɪd/", "en": "happy and satisfied", "vn": "hài lòng, mãn nguyện", "syn": "satisfied, happy"},
+        {"w": "enlightened", "lvl": "c1", "ipa": "/ɪnˈlaɪ.tənd/", "en": "having modern, sensible and caring ideas", "vn": "tiến bộ, khai sáng", "syn": "progressive, liberal"},
+        {"w": "paternalism", "lvl": "c2", "ipa": "/pəˈtɜː.nəl.ɪ.zəm/", "en": "a system in which those in charge take care of people like a father", "vn": "chủ nghĩa gia trưởng (quan tâm, chăm lo cho người dưới quyền)", "syn": "protective management"},
+        {"w": "revolutionary", "lvl": "b2", "ipa": "/ˌrev.əˈluː.ʃən.ər.i/", "en": "completely new and causing great change", "vn": "mang tính cách mạng", "syn": "groundbreaking, radical"},
+        {"w": "eye-catching", "lvl": "b2", "ipa": "/ˈaɪˌkætʃ.ɪŋ/", "en": "attractive and easy to notice", "vn": "bắt mắt", "syn": "striking, attractive"},
+        {"w": "sample", "lvl": "b2", "ipa": "/ˈsɑːm.pəl/", "en": "a small amount given to show what a product is like", "vn": "hàng mẫu", "syn": "free trial, specimen"},
+        {"w": "entice", "lvl": "c1", "ipa": "/ɪnˈtaɪs/", "en": "to persuade someone by offering something attractive", "vn": "lôi kéo, dụ", "syn": "attract, lure, tempt"},
+        {"w": "emphasise", "lvl": "b2", "ipa": "/ˈem.fə.saɪz/", "en": "to give special importance to something", "vn": "nhấn mạnh", "syn": "stress, highlight"},
+        {"w": "respectable", "lvl": "b2", "ipa": "/rɪˈspek.tə.bəl/", "en": "considered socially acceptable and proper", "vn": "đáng kính, đàng hoàng", "syn": "decent, proper, reputable"},
+        {"w": "aspiration", "lvl": "c1", "ipa": "/ˌæs.pɪˈreɪ.ʃən/", "en": "a strong wish to achieve something", "vn": "khát vọng (vươn lên)", "syn": "ambition, desire"},
+        {"w": "acquire", "lvl": "b2", "ipa": "/əˈkwaɪər/", "en": "to buy or obtain something, e.g. a company", "vn": "mua lại, thâu tóm", "syn": "buy, take over"},
+        {"w": "diversify", "lvl": "c1", "ipa": "/daɪˈvɜː.sɪ.faɪ/", "en": "to start producing a wider range of products", "vn": "đa dạng hóa", "syn": "branch out, expand"},
+        {"w": "merge", "lvl": "b2", "ipa": "/mɜːdʒ/", "en": "to join together to form one company", "vn": "sáp nhập", "syn": "combine, amalgamate"},
+        {"w": "consumer goods", "lvl": "b2", "ipa": "/kənˈsjuː.mər ɡʊdz/", "en": "products bought by people for their own use", "vn": "hàng tiêu dùng", "syn": "household products"},
+        {"w": "baronet", "lvl": "c2", "ipa": "/ˈbær.ə.nət/", "en": "a British title of honour, below a baron", "vn": "tước nam tước (tước hiệu Anh)", "syn": "title of honour"},
+        {"w": "committed to", "lvl": "b2", "ipa": "/kəˈmɪt.ɪd tuː/", "en": "strongly supporting and devoted to something", "vn": "tận tâm với, cam kết với", "syn": "devoted to, dedicated to"},
+        {"w": "welfare", "lvl": "b2", "ipa": "/ˈwel.feər/", "en": "the health, happiness and comfort of people", "vn": "phúc lợi, sự an sinh", "syn": "well-being, health"},
+        {"w": "shareholder", "lvl": "b2", "ipa": "/ˈʃeəˌhəʊl.dər/", "en": "a person who owns shares in a company", "vn": "cổ đông", "syn": "stockholder, investor"},
+        {"w": "commerce", "lvl": "c1", "ipa": "/ˈkɒm.ɜːs/", "en": "the activity of buying and selling", "vn": "thương mại", "syn": "trade, business"},
+        {"w": "ethical", "lvl": "b2", "ipa": "/ˈeθ.ɪ.kəl/", "en": "morally right", "vn": "có đạo đức", "syn": "moral, principled, fair"},
+        {"w": "legacy", "lvl": "c1", "ipa": "/ˈleɡ.ə.si/", "en": "something left behind by someone after they are gone", "vn": "di sản", "syn": "heritage, inheritance"},
+        {"w": "thriving", "lvl": "c1", "ipa": "/ˈθraɪ.vɪŋ/", "en": "growing and doing very well", "vn": "phát triển thịnh vượng", "syn": "flourishing, prosperous"},
+        {"w": "vision", "lvl": "b2", "ipa": "/ˈvɪʒ.ən/", "en": "the ability to plan the future with imagination", "vn": "tầm nhìn", "syn": "foresight, insight"},
+        {"w": "social responsibility", "lvl": "b2", "ipa": "/ˌsəʊ.ʃəl rɪˌspɒn.səˈbɪl.ə.ti/", "en": "a company's duty to act in ways that help society", "vn": "trách nhiệm xã hội", "syn": "corporate responsibility"},
+        {"w": "empire", "lvl": "b2", "ipa": "/ˈem.paɪər/", "en": "a large group of companies controlled by one person", "vn": "đế chế (kinh doanh)", "syn": "conglomerate, business group"},
+        {"w": "genuine", "lvl": "b2", "ipa": "/ˈdʒen.ju.ɪn/", "en": "sincere and honest", "vn": "chân thành, thật sự", "syn": "sincere, real, true"},
+        {"w": "manufacturing line", "lvl": "b2", "ipa": "/ˌmæn.jəˈfæk.tʃər.ɪŋ laɪn/", "en": "a line of machines and workers that make a product step by step", "vn": "dây chuyền sản xuất", "syn": "production line, assembly line"},
+        {"w": "operate", "lvl": "b2", "ipa": "/ˈɒp.ər.eɪt/", "en": "to run or manage a machine, business or system", "vn": "vận hành, điều hành", "syn": "run, manage, work"},
+        {"w": "eager", "lvl": "b2", "ipa": "/ˈiː.ɡər/", "en": "wanting very much to do or have something", "vn": "háo hức, mong muốn", "syn": "keen, enthusiastic"},
+        {"w": "pursue", "lvl": "b2", "ipa": "/pəˈsjuː/", "en": "to try to achieve something over a period of time", "vn": "theo đuổi", "syn": "follow, seek, go after"},
+        {"w": "ultimately", "lvl": "b2", "ipa": "/ˈʌl.tɪ.mət.li/", "en": "in the end; finally", "vn": "cuối cùng, rốt cuộc", "syn": "eventually, finally"},
+        {"w": "plain", "lvl": "b1", "ipa": "/pleɪn/", "en": "simple, without decoration", "vn": "trơn, đơn giản", "syn": "simple, basic, unadorned"},
+        {"w": "appeal (to)", "lvl": "b2", "ipa": "/əˈpiːl/", "en": "to be attractive or interesting to someone", "vn": "thu hút, hấp dẫn (ai đó)", "syn": "attract, interest"},
+        {"w": "purity", "lvl": "c1", "ipa": "/ˈpjʊə.rə.ti/", "en": "the quality of being clean and not mixed with anything", "vn": "sự tinh khiết", "syn": "cleanness, freshness"},
+        {"w": "merely", "lvl": "b2", "ipa": "/ˈmɪə.li/", "en": "only; just", "vn": "chỉ, đơn thuần", "syn": "only, simply, just"},
+        {"w": "scale", "lvl": "b2", "ipa": "/skeɪl/", "en": "the size or level of something", "vn": "quy mô", "syn": "size, extent, level"},
+        {"w": "principle", "lvl": "b2", "ipa": "/ˈprɪn.sə.pəl/", "en": "a basic belief about what is right that guides behaviour", "vn": "nguyên tắc", "syn": "value, belief, standard"},
+        {"w": "permanent", "lvl": "b2", "ipa": "/ˈpɜː.mə.nənt/", "en": "lasting for a long time or for ever (adv: permanently)", "vn": "lâu dài, vĩnh viễn", "syn": "lasting, long-term, enduring"},
+        {"w": "giant", "lvl": "b2", "ipa": "/ˈdʒaɪ.ənt/", "en": "a very large and powerful company", "vn": "người khổng lồ (tập đoàn rất lớn)", "syn": "colossus, leading company"}
+    ];
+    document.getElementById("vocab-table-body").innerHTML = vocabulary.map(item =>
+        `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b><span class="level-badge" style="background:var(--${item.lvl}-color)">${item.lvl.toUpperCase()}</span></td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b><br><span style="color:#555">${item.en}</span></td><td>${item.syn}</td></tr>`
+    ).join('');
+
+    let activeTooltip = null, hideTimeout = null;
+    function showTooltip(ev) {
+        const target = ev.currentTarget;
+        const e = vocabulary.find(v => v.w === target.dataset.word);
+        if (!e || hlMenu.style.display === 'block') return;
+        clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = `<b>${e.w} (${e.lvl.toUpperCase()})</b><i>${e.ipa}</i><br>🇬🇧 ${e.en}<br>🇻🇳 ${e.vn}<div class="synonym">🔁 Synonyms: ${e.syn}</div>`;
+        document.body.appendChild(div);
+        const r = target.getBoundingClientRect(), t = div.getBoundingClientRect();
+        let top = r.top - t.height - 10, left = r.left + r.width / 2 - t.width / 2;
+        if (top < 10) top = r.bottom + 10;
+        left = Math.max(10, Math.min(left, innerWidth - t.width - 10));
+        div.style.top = top + 'px'; div.style.left = left + 'px';
+        activeTooltip = div;
+    }
+    function hideTooltip() {
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 120);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+            if (!getSelection().isCollapsed || !('speechSynthesis' in window)) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(el.dataset.word);
+            u.lang = 'en-GB';
+            speechSynthesis.speak(u);
+        });
+    });
+
+    // ---------- BẢN DỊCH TIẾNG VIỆT ----------
+    const trWraps = [...document.querySelectorAll('.tr-wrap')];
+    const trAll = document.getElementById('trAll');
+    const syncTrAll = () => { trAll.textContent = trWraps.every(w => w.classList.contains('open')) ? '🇻🇳 Ẩn tất cả bản dịch' : '🇻🇳 Hiện tất cả bản dịch'; };
+    trWraps.forEach(w => w.querySelector('.tr-btn').addEventListener('click', () => { w.classList.toggle('open'); syncTrAll(); }));
+    trAll.addEventListener('click', () => {
+        const open = !trWraps.every(w => w.classList.contains('open'));
+        trWraps.forEach(w => w.classList.toggle('open', open));
+        syncTrAll();
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
